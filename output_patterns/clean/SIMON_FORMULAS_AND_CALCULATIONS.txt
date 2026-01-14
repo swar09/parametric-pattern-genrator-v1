@@ -1,0 +1,317 @@
+# Simon Button-Down Shirt Pattern Generation - Formulas & Calculations
+# =====================================================================
+# 
+# This document contains all formulas, functions, and measurement calculations
+# used in the clean pattern generation script for Simon button-down shirts.
+
+================================================================================
+## 1. MEASUREMENT UNIT CONVERSION FORMULAS
+================================================================================
+
+All measurements in YAML files are in centimeters (cm).
+FreeSewing requires millimeters (mm), so we multiply by 10.
+
+### Core Measurement Conversions:
+
+```
+chest              = body.bust × 10                    (cm → mm)
+waist              = body.waist × 10                   (cm → mm)
+hips               = body.hips × 10                    (cm → mm)
+shoulderToShoulder = body.shoulder_w × 10              (cm → mm)
+shoulderToWrist    = body.arm_length × 10              (cm → mm)
+waistToHips        = body.hips_line × 10               (cm → mm)
+waistToArmpit      = body.armscye_depth × 10           (cm → mm)
+hpsToWaistBack     = body.waist_line × 10              (cm → mm)
+hpsToBust          = body.bust_line × 10               (cm → mm)
+shoulderSlope      = body.shoulder_incl                (no conversion, degrees)
+```
+
+### Estimated/Derived Measurements:
+
+When direct measurements are not provided, these estimates are used:
+
+```
+biceps   = (body.biceps OR body.bust × 0.30) × 10
+         → If biceps not provided: bust × 0.30 estimates upper arm girth
+
+neck     = (body.neck_circumference OR body.neck_w × π) × 10
+         → If circumference not provided: neck width × π approximates it
+
+wrist    = (body.wrist_circumference OR body.wrist × π) × 10
+         → If circumference not provided: wrist width × π approximates it
+
+highBust = (body.underbust OR body.bust × 0.85) × 10
+         → If underbust not provided: bust × 0.85 estimates high bust
+```
+
+================================================================================
+## 2. FIT STYLE CONFIGURATIONS
+================================================================================
+
+### Fit Relaxed (22% Ease):
+```javascript
+{
+    chestEase:  0.22,    // 22% extra width at chest
+    waistEase:  0.22,    // 22% extra width at waist
+    hipsEase:   0.22,    // 22% extra width at hips
+    bicepsEase: 0.22,    // 22% extra width at biceps
+}
+```
+
+### Fit Regular (15% Ease):
+```javascript
+{
+    chestEase:  0.15,    // 15% extra width at chest
+    waistEase:  0.15,    // 15% extra width at waist
+    hipsEase:   0.15,    // 15% extra width at hips
+    bicepsEase: 0.15,    // 15% extra width at biceps
+}
+```
+
+================================================================================
+## 3. EASE CALCULATION FORMULAS (from SIMON_DRAFTING_LOGIC.md)
+================================================================================
+
+### Core Formula for Body Shaping:
+```
+chest_pattern = measurements.chest × (1 + options.chestEase)
+waist_pattern = measurements.waist × (1 + options.waistEase)
+hips_pattern  = measurements.hips × (1 + options.hipsEase)
+```
+
+### Reduction Calculations (how much to take in at waist/hips):
+```
+waistReduction = chest_pattern - waist_pattern
+hipsReduction  = chest_pattern - hips_pattern
+
+# Rules:
+# - If waist > chest, set waistReduction = 0
+# - If waistReduction < hipsReduction, set hipsReduction = waistReduction
+```
+
+================================================================================
+## 4. BACK DARTS LOGIC
+================================================================================
+
+### Decision Formula:
+```javascript
+if (options.backDarts === 'always' || 
+    (options.backDarts === 'auto' && waistReduction > hipsReduction)) {
+    
+    // Calculate dart dimensions
+    darts = (waistReduction × backDartShaping) / 4
+    nonDarts = (waistReduction × (1 - backDartShaping)) / 4
+    
+    // Dart center position: 60% from CB to side seam
+    dartCenter = cbWaist.shiftFractionTowards(waist, 0.6)
+    
+    // Dart height: 75% of armhole-to-waist distance
+    dartTop = dartCenter.shift(90, armhole.dy(waist) × 0.75)
+    dartBottom = dartCenter.shift(-90, waistToHips × 0.75)
+}
+```
+
+================================================================================
+## 5. FRONT PANEL DRAFTING FORMULAS
+================================================================================
+
+### Hip/Waist Reduction:
+```javascript
+// Shift points by reduction divided by 4 (accounts for 2 fronts + 2 backs)
+hips  = hips.shift(180, hipsReduction / 4)
+hem   = hem.shift(180, hipsReduction / 4)
+waist = waist.shift(180, waistReduction / 4)
+```
+
+### Control Points for Curved Side Seam:
+```javascript
+waistCp1 = waist.shift(-90, waistToHips × 0.5)
+waistCp2 = waist.shift(90, armhole.dy(waist) / 2)
+
+// Draw seam as bezier curve: hips → waist (curved) → armhole
+```
+
+================================================================================
+## 6. YOKE HEIGHT CALCULATION
+================================================================================
+
+```javascript
+yokeY = s3ArmholeSplit.y + (s3ArmholeSplit.dy(armholePitch) × yokeHeight)
+
+// Split the back armhole at yoke line:
+[backPart, yokePart] = backArmhole.split(yokeY)
+```
+
+### Round Back Option:
+```javascript
+if (roundBack > 0) {
+    cbTop = cbYoke.shift(90, armholePitch.x × roundBack)
+    cbTopCp1 = cbTop.shift(0, armholePitch.x × 0.5)
+}
+```
+
+### Box Pleat Width:
+```javascript
+if (boxPleat) {
+    boxPleatWidth = shoulderToShoulder × boxPleatWidthOption
+    // Move armhole points by boxPleatFold × 2
+}
+```
+
+================================================================================
+## 7. HEM STYLE FORMULAS
+================================================================================
+
+### Straight Hem:
+```javascript
+path = cfHem → hem → hips
+```
+
+### Baseball Hem:
+```javascript
+bballStart = cfHem.shiftFractionTowards(hem, 0.5)
+bballEnd = hem.shiftFractionTowards(hips, hemCurve)
+path = cfHem → bballStart → curve → bballEnd → hips
+```
+
+### Slashed Hem:
+```javascript
+radius = hips.dist(hem) × hemCurve
+path = rounded_corner(hips → hem → cfHem, radius)
+```
+
+================================================================================
+## 8. BUTTON PLACEMENT FORMULAS
+================================================================================
+
+```javascript
+// Total button area (excluding button-free length at bottom)
+fullLength = cfNeck.dist(cfHips)
+adjustedLength = fullLength × (1 - buttonFreeLength)
+
+// Even button spacing
+spacing = adjustedLength / numberOfButtons
+
+// Place buttons from neck down
+for (i = 1; i <= numberOfButtons; i++) {
+    buttonPosition = cfNeck.shift(-90, spacing × i)
+}
+
+// Optional extra top button (for tie clearance)
+if (extraTopButton) {
+    topButton = cfNeck.shift(-90, spacing / 2)
+}
+```
+
+================================================================================
+## 9. BOUNDING BOX DIMENSION CALCULATIONS
+================================================================================
+
+Used to extract part dimensions for the JSON output:
+
+```javascript
+// For each pattern part:
+width  = Math.round((stack.bottomRight.x - stack.topLeft.x) × 10) / 10   // mm
+height = Math.round((stack.bottomRight.y - stack.topLeft.y) × 10) / 10   // mm
+```
+
+================================================================================
+## 10. SVG PROCESSING FUNCTIONS
+================================================================================
+
+### processCleanSvg(svg, options):
+Removes unnecessary elements and applies clean styling.
+
+Operations performed:
+1. Remove <style> blocks (contain fill rules)
+2. Remove <defs> section (button/notch definitions)
+3. Remove <use> elements (buttons, notches, logos)
+4. Remove <text> elements (labels)
+5. Remove hidden paths (data-annotations)
+6. Add fill="none" to ALL path elements
+7. Replace existing fill attributes with none
+8. Set stroke color and width on all paths
+9. Remove <circle> elements (notch markers)
+10. Add white background rectangle
+
+### Key regex patterns used:
+```javascript
+/<style[^>]*>[\s\S]*?<\/style>/gi         // Remove style blocks
+/<defs>[\s\S]*?<\/defs>/gi                // Remove defs section
+/<use[^>]*\/?>/gi                         // Remove use elements
+/<text[^>]*>[\s\S]*?<\/text>/gi           // Remove text elements
+/<path\s+/gi  → '<path fill="none" '       // Add fill="none" to paths
+/<circle[^>]*\/?>/gi                      // Remove circles
+```
+
+================================================================================
+## 11. PART LETTER MAPPING
+================================================================================
+
+```javascript
+const PART_LETTERS = {
+    'simon.back':                'A',
+    'simon.frontRight':          'B',
+    'simon.frontLeft':           'C',
+    'simon.yoke':                'D',
+    'simon.collar':              'E',
+    'simon.collarStand':         'F',
+    'simon.sleeve':              'G',
+    'simon.cuff':                'H',
+    'simon.sleevePlacketOverlap': 'I',
+    'simon.sleevePlacketUnderlap': 'J',
+    'simon.buttonPlacket':       'K',
+    'simon.buttonholePlacket':   'L',
+};
+```
+
+================================================================================
+## 12. FORMAT PART NAME FUNCTION
+================================================================================
+
+```javascript
+function formatPartName(partName) {
+    return partName
+        .replace('simon.', '')              // Remove prefix
+        .replace(/([A-Z])/g, ' $1')         // Add space before capitals
+        .replace(/^./, str => str.toUpperCase())  // Capitalize first letter
+        .trim();                            // Remove whitespace
+}
+
+// Example: 'simon.frontRight' → 'Front Right'
+```
+
+================================================================================
+## 13. COLLAR CONFIGURATION FORMULAS
+================================================================================
+
+```javascript
+// Standard collar (85°)
+{ collarAngle: 85, collarStandWidth: 0.08, collarWidth: 1.2 }
+
+// Cutaway collar (110°)
+{ collarAngle: 110, collarStandWidth: 0.08, collarWidth: 1.2 }
+
+// Narrow collar (70°)
+{ collarAngle: 70, collarStandWidth: 0.06, collarWidth: 1.0 }
+
+// Wide spread collar (120°)
+{ collarAngle: 120, collarGap: 0.05, collarWidth: 1.3 }
+
+// Tall collar stand
+{ collarStandWidth: 0.12, collarWidth: 1.4 }
+```
+
+================================================================================
+## 14. LENGTH BONUS CONFIGURATIONS
+================================================================================
+
+```javascript
+lengthBonus = 0.35   // Extra long for tucking
+lengthBonus = 0.20   // Standard length
+lengthBonus = 0.05   // Short (untucked style)
+```
+
+================================================================================
+END OF FORMULAS DOCUMENT
+================================================================================
