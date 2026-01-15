@@ -1,0 +1,117 @@
+SIMON BUTTON-DOWN SHIRT - PATTERN DRAFTING FORMULAS
+BODY MEASUREMENTS TO PATTERN DIMENSIONS
+
+
+1. Chest Width (Pattern) = Chest Circumference × (1 + Ease%)
+   - Relaxed Fit: Chest × 1.22 (22% ease)
+   - Regular Fit: Chest × 1.15 (15% ease)
+
+2. Waist Width (Pattern) = Waist Circumference × (1 + Ease%)
+   - Relaxed Fit: Waist × 1.22
+   - Regular Fit: Waist × 1.15
+
+3. Hip Width (Pattern) = Hip Circumference × (1 + Ease%)
+   - Relaxed Fit: Hips × 1.22
+   - Regular Fit: Hips × 1.15
+
+4. Biceps Width (Pattern) = Biceps Circumference × (1 + Ease%)
+   - If biceps not measured: Biceps ≈ Chest × 0.30
+
+5. Neck Circumference (estimated) = Neck Width × π
+6. Wrist Circumference (estimated) = Wrist Width × π
+7. High Bust (estimated) = Bust × 0.85
+
+
+WAIST & HIP SHAPING FORMULAS
+-----------------------------
+
+8. Waist Reduction = Chest (Pattern) - Waist (Pattern)
+9. Hip Reduction = Chest (Pattern) - Hip (Pattern)
+
+10. Side Seam Reduction (per panel) = Total Reduction ÷ 4
+    (Divided by 4 because: 2 front panels + 2 back panels)
+
+
+BACK DART CALCULATIONS
+-----------------------
+
+11. Dart Intake = (Waist Reduction × Dart Shaping Factor) ÷ 4
+12. Non-Dart Intake = (Waist Reduction × (1 - Dart Shaping Factor)) ÷ 4
+
+13. Dart Position from Center Back = 60% of distance to side seam
+
+14. Dart Height (Top) = Armhole to Waist distance × 0.75
+15. Dart Depth (Bottom) = Waist to Hip distance × 0.75
+
+
+YOKE DIMENSIONS
+---------------
+
+16. Yoke Height = Armhole Split Point + (Pitch Distance × Yoke Height Factor)
+
+17. Round Back Height = Armhole Pitch Width × Round Back Factor
+
+18. Box Pleat Width = Shoulder-to-Shoulder × Box Pleat Factor
+
+
+SIDE SEAM CURVE CONTROL POINTS
+-------------------------------
+
+19. Waist Control Point 1 = 0.5 × Waist-to-Hip distance (below waist)
+20. Waist Control Point 2 = 0.5 × Armhole-to-Waist distance (above waist)
+
+
+HEM STYLE CALCULATIONS
+----------------------
+
+21. Baseball Hem Start = 50% from center front to side
+22. Baseball Hem End = Side seam × Hem Curve Factor (from hip)
+23. Slashed Hem Radius = Hip-to-Hem distance × Hem Curve Factor
+
+
+BUTTON PLACEMENT
+----------------
+
+24. Usable Button Area = Total Length × (1 - Button Free Length Factor)
+25. Button Spacing = Usable Area ÷ Number of Buttons
+26. Button Position (n) = Spacing × n (measured from neck down)
+27. Extra Top Button = Spacing ÷ 2 (from neckline)
+
+
+COLLAR SPECIFICATIONS
+---------------------
+
+28. Standard Collar Angle = 85°
+29. Cutaway Collar Angle = 110°
+30. Narrow Collar Angle = 70°
+31. Wide Spread Collar Angle = 120°
+
+32. Collar Stand Width = 6% to 12% of neck circumference
+33. Collar Point Length = 1.0 to 1.4 × reference unit
+34. Collar Gap = 5% of collar width (for spread collars)
+
+
+GARMENT LENGTH ADJUSTMENTS
+---------------------------
+
+35. Extra Long (for tucking) = Base Length + 35%
+36. Standard Length = Base Length + 20%
+37. Short/Untucked = Base Length + 5%
+
+
+PATTERN PIECE DIMENSIONS
+-------------------------
+
+38. Width = (Bounding Box Right - Bounding Box Left)
+39. Height = (Bounding Box Bottom - Bounding Box Top)
+
+
+KEY PROPORTIONS & RATIOS
+-------------------------
+
+40. Biceps ≈ 30% of Chest (when not measured)
+41. High Bust ≈ 85% of Full Bust (when not measured)
+42. Dart Position = 60% from center back to side
+43. Dart Height = 75% of vertical armhole depth
+44. Yoke Split = 50% of back armhole curve
+45. Waist Curve = 50% of adjacent vertical distances

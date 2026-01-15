@@ -1,0 +1,43 @@
+{
+  "patternName": "Simon Shirt",
+  "sourceFile": "./default.yaml",
+  "generatedAt": "2026-01-15T00:13:46.140Z",
+  "bodyType": {
+    "height": 176.163,
+    "chest": 113.896,
+    "waist": 99.057,
+    "hips": 121.727
+  },
+  "measurements": {
+    "chest": 1138.96,
+    "waist": 990.57,
+    "hips": 1217.27,
+    "shoulderToShoulder": 386.75,
+    "shoulderToWrist": 537.316,
+    "waistToHips": 247.3,
+    "waistToArmpit": 149.651,
+    "hpsToWaistBack": 390.161,
+    "hpsToBust": 291.363,
+    "shoulderSlope": 21.1193,
+    "biceps": 341.688,
+    "neck": 656.4860504500448,
+    "wrist": 578.2729597462732,
+    "highBust": 979.7090000000001
+  },
+  "measurementUnit": "mm",
+  "parts": {},
+  "letterMap": {
+    "A": "back",
+    "B": "frontRight",
+    "C": "frontLeft",
+    "D": "yoke",
+    "E": "collar",
+    "F": "collarStand",
+    "G": "sleeve",
+    "H": "cuff",
+    "I": "sleevePlacketOverlap",
+    "J": "sleevePlacketUnderlap",
+    "K": "buttonPlacket",
+    "L": "buttonholePlacket"
+  }
+}

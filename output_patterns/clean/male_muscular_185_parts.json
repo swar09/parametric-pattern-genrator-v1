@@ -1,0 +1,43 @@
+{
+  "patternName": "Simon Shirt",
+  "sourceFile": "sample_measurements\\male_muscular_185.yaml",
+  "generatedAt": "2026-01-15T00:15:43.654Z",
+  "bodyType": {
+    "height": 185,
+    "chest": 118,
+    "waist": 92,
+    "hips": 104
+  },
+  "measurements": {
+    "chest": 1180,
+    "waist": 920,
+    "hips": 1040,
+    "shoulderToShoulder": 520,
+    "shoulderToWrist": 640,
+    "waistToHips": 250,
+    "waistToArmpit": 240,
+    "hpsToWaistBack": 480,
+    "hpsToBust": 280,
+    "shoulderSlope": 18,
+    "biceps": 400,
+    "neck": 440,
+    "wrist": 190,
+    "highBust": 1060
+  },
+  "measurementUnit": "mm",
+  "parts": {},
+  "letterMap": {
+    "A": "back",
+    "B": "frontRight",
+    "C": "frontLeft",
+    "D": "yoke",
+    "E": "collar",
+    "F": "collarStand",
+    "G": "sleeve",
+    "H": "cuff",
+    "I": "sleevePlacketOverlap",
+    "J": "sleevePlacketUnderlap",
+    "K": "buttonPlacket",
+    "L": "buttonholePlacket"
+  }
+}
